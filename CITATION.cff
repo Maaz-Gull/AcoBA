@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "ACoBA: Bias-Corrected Conjugate Gradient Directions for Adam"
+type: software
+license: MIT
+authors:
+  - family-names: "Rehman"
+    given-names: "Maaz ur"
+    orcid: "https://orcid.org/0009-0000-7757-115X"
+    affiliation: "Department of Mathematics, Kyungpook National University"
+  - family-names: "Audu"
+    given-names: "Shuaibu Muhammad"
+    orcid: "https://orcid.org/0009-0004-1924-0191"
+    affiliation: "Department of Mathematics, Kyungpook National University"
+  - family-names: "Choi"
+    given-names: "Hayoung"
+    orcid: "https://orcid.org/0000-0003-0874-3864"
+    affiliation: "Department of Mathematics, Kyungpook National University"
+version: "1.0.0"
+date-released: "2026-11-26"
+keywords:
+  - optimization
+  - conjugate gradient
+  - Adam
+  - deep learning
+repository-code: "https://github.com/Maaz-Gull/ACoBA"
