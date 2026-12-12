@@ -8,7 +8,7 @@ Official PyTorch implementation of the paper
 
 ACoBA (adaptive conjugate-gradient-based Adam) extends conjugate-gradient-based Adam (CoBA; [Kobayashi & Iiduka, 2020](https://arxiv.org/abs/2003.00231)) in three directions:
 
-1. **Averaged CG update parameter.** The conjugate gradient update parameter (HS, FR, PRP, DY or HZ) is computed from an exponential moving average of the stochastic gradients, which removes most of the bias caused by gradient noise. The parameter is clipped to `[0, Γ]`.
+1. **Averaged CG update parameter.** The conjugate gradient update parameter (HS, FR, PRP, DY or HZ) is computed from an exponential moving average of the stochastic gradients, which reduces the noise in its inputs. The parameter is clipped to `[0, Γ]` as a safeguard against near-zero denominators.
 2. **Adaptive step size.** A hypergradient multiplier `η_t` can raise or lower the step size.
 3. **Efficient implementation.** All parameters live in one flat buffer, and no value is copied from the GPU to the host during a step.
 
@@ -65,12 +65,12 @@ coba/                     optimizers and utilities
 experiments/
   train.py                training script used for every DNN experiment
   exp0_convex_regret.py   online convex problem (Section 7.2, Figure 2)
-  exp1_direction_fidelity.py  fidelity of CG parameters (Section 7.1, Table 1, Figure 1)
+  exp1_direction_fidelity.py  fidelity of CG parameters (Section 7.1, Table 2, Figure 1)
   exp4_timing.py          cost of one optimizer step (Section 7.8, Tables 8-9)
-  run_main.sh             LSTM and CIFAR-10 grids and ablation (Sections 7.3-7.5)
-  run_extra.sh            cosine-schedule baselines (Section 7.6)
+  run_main.sh             LSTM and CIFAR-10 grids and ablation (Sections 7.3-7.4)
+  run_extra.sh            cosine-schedule baselines (Section 7.5, Table 6)
   make_figures.py         figures and LaTeX tables of the paper
-  make_gpu_tables.py      CPU-versus-GPU replication tables (Section 7.7)
+  make_gpu_tables.py      CPU-versus-GPU replication tables (Section 7.6, Table 7)
   make_paper_figures.py   figures for the full-scale (paper-scale) runs
 scripts/prepare_data.py   downloads CIFAR-10 and MNIST
 tests/
@@ -94,9 +94,9 @@ python scripts/prepare_data.py            # CIFAR-10 and MNIST -> data/
 python tests/test_optimizers.py           # all tests should print PASS
 
 python experiments/exp0_convex_regret.py         # Figure 2
-python experiments/exp1_direction_fidelity.py    # Table 1, Figure 1
-bash   experiments/run_main.sh                   # Tables 2-4, Figures 3-5
-bash   experiments/run_extra.sh                  # Table 5
+python experiments/exp1_direction_fidelity.py    # Table 2, Figure 1
+bash   experiments/run_main.sh                   # Tables 3-5, Figures 3-5
+bash   experiments/run_extra.sh                  # Table 6
 python experiments/exp4_timing.py --device cpu   # Table 8 (use --device cuda for Table 9)
 python experiments/make_figures.py               # writes paper/figures and paper/tables
 ```
@@ -121,7 +121,7 @@ Optimizer names for `--opt` are `AdaGrad`, `RMSProp`, `Adam`, `AMSGrad`, `CoBA-<
 ## Verifying the theory
 
 ```bash
-python tests/prop1_check.py      # Proposition 1: bias of raw and averaged CG parameters
+python tests/prop1_check.py      # Proposition 1: noise in raw and averaged CG inputs
 python tests/lemma3_check.py     # Lemma 3: non-monotone step sizes
 python tests/theorem_check.py    # Lemmas 1-3, the one-step inequality and Theorem 1
 python tests/nonconvex_check.py  # Lemma 4 and the one-step inequality of Theorem 2 (nonconvex)
@@ -133,7 +133,7 @@ If you use this code, please cite:
 
 ```bibtex
 @article{rehman2026acoba,
-  title   = {{ACoBA}: Bias-Corrected Conjugate Gradient Directions for {Adam}},
+  title   = {A Safeguarded Conjugate-Gradient-Based {Adam} Optimizer with Adaptive Step Sizes},
   author  = {Rehman, Maaz ur and Audu, Shuaibu Muhammad and Choi, Hayoung},
   year    = {2026},
   note    = {Preprint},
