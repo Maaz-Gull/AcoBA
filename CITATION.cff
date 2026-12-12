@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "ACoBA: Bias-Corrected Conjugate Gradient Directions for Adam"
+title: "A Safeguarded Conjugate-Gradient-Based Adam Optimizer with Adaptive Step Sizes"
 type: software
 license: MIT
 authors:
