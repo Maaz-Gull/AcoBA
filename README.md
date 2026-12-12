@@ -1,8 +1,8 @@
-# ACoBA: Bias-Corrected Conjugate Gradient Directions for Adam
+# A Safeguarded Conjugate-Gradient-Based Adam Optimizer with Adaptive Step Sizes
 
 Official PyTorch implementation of the paper
 
-> **ACoBA: Bias-Corrected Conjugate Gradient Directions for Adam**
+> **A Safeguarded Conjugate-Gradient-Based Adam Optimizer with Adaptive Step Sizes**
 > Maaz ur Rehman, Shuaibu Muhammad Audu, Hayoung Choi
 > Nonlinear Dynamics & Mathematical Application Center, Department of Mathematics, Kyungpook National University
 
